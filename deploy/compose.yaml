@@ -1,0 +1,25 @@
+x-web: &web
+  build: .
+  restart: unless-stopped
+
+services:
+  dev1:
+    <<: *web
+    hostname: org.iground.dev1
+    environment: { SERVER_NAME: org.iground.dev1 }
+    ports: ["8441:443"]
+    volumes: ["./certs/org.iground.dev1:/etc/ssl/site:ro,Z"]
+
+  dev2:
+    <<: *web
+    hostname: org.iground.dev2
+    environment: { SERVER_NAME: org.iground.dev2 }
+    ports: ["8442:443"]
+    volumes: ["./certs/org.iground.dev2:/etc/ssl/site:ro,Z"]
+
+  dev3:
+    <<: *web
+    hostname: org.iground.dev3
+    environment: { SERVER_NAME: org.iground.dev3 }
+    ports: ["8443:443"]
+    volumes: ["./certs/org.iground.dev3:/etc/ssl/site:ro,Z"]
